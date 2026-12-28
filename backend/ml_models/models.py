@@ -3,6 +3,15 @@ from django.db import models
 
 
 class MLModel(models.Model):
+    @classmethod
+    def visible_to(cls, user):
+        # Legacy publication status never grants access to a personal model.
+        if not user.is_authenticated:
+            return cls.objects.none()
+        return cls.objects.filter(
+            models.Q(is_builtin=True, user__isnull=True) | models.Q(user=user)
+        )
+
     TYPE_CHOICES = [
         ('pretrained', '预训练模型'),
         ('finetuned', '微调模型'),

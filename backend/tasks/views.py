@@ -1,3 +1,4 @@
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.decorators import api_view
@@ -49,7 +50,7 @@ def predict_single(request):
     serializer.is_valid(raise_exception=True)
     data = serializer.validated_data
 
-    model_obj = MLModel.objects.get(id=data['model_id'])
+    model_obj = get_object_or_404(MLModel.visible_to(request.user), pk=data['model_id'])
     inference_config = resolve_inference_config(model_obj)
 
     try:
@@ -90,7 +91,7 @@ def predict_batch(request):
     serializer.is_valid(raise_exception=True)
     data = serializer.validated_data
 
-    model_obj = MLModel.objects.get(id=data['model_id'])
+    model_obj = get_object_or_404(MLModel.visible_to(request.user), pk=data['model_id'])
     inference_config = resolve_inference_config(model_obj)
     task = PredictionTask.objects.create(
         user=request.user,
@@ -122,7 +123,7 @@ def finetune_create(request):
     serializer.is_valid(raise_exception=True)
     data = serializer.validated_data
 
-    base_model = MLModel.objects.get(id=data['base_model_id'])
+    base_model = get_object_or_404(MLModel.visible_to(request.user), pk=data['base_model_id'])
     task = FinetuneTask.objects.create(
         user=request.user,
         base_model=base_model,
@@ -158,7 +159,7 @@ def task_list(request):
 
 @api_view(['GET'])
 def task_detail(request, pk):
-    task = PredictionTask.objects.get(id=pk, user=request.user)
+    task = get_object_or_404(PredictionTask, pk=pk, user=request.user)
     return Response(PredictionTaskSerializer(task).data)
 
 
@@ -171,5 +172,5 @@ def finetune_list(request):
 
 @api_view(['GET'])
 def finetune_detail(request, pk):
-    task = FinetuneTask.objects.get(id=pk, user=request.user)
+    task = get_object_or_404(FinetuneTask, pk=pk, user=request.user)
     return Response(FinetuneTaskSerializer(task).data)

@@ -49,7 +49,7 @@ Each row contains:
 | **Created At** | Submission timestamp |
 | **Detail** | Opens the saved task information and current status |
 
-Use the [Fine-tuning](./finetune) page to test or publish a completed fine-tuned model.
+Use the [Fine-tuning](./finetune) page to test your completed model.
 
 ## Notes
 

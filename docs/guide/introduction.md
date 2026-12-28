@@ -9,7 +9,7 @@ MCC-GCN is a web-based platform for **multicomponent crystal (MCC) prediction**.
 | **Single Prediction** | A four-class label and per-class probability vector for one molecule pair |
 | **Batch Screening** | The same prediction applied to hundreds or thousands of pairs supplied via CSV |
 | **Fine-tuning** | A new model derived from a built-in backbone, trained on your own labelled data |
-| **Model Management** | Upload, publish, share, or delete weight files |
+| **Model Management** | View built-in models and manage your private models |
 | **History** | A persistent audit trail of every submitted task |
 
 ## Prediction classes

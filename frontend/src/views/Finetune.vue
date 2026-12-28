@@ -113,18 +113,13 @@
               <div v-if="task.status === 'completed' && taskDetail?.result_model" class="task-actions">
                 <div class="result-model-info">
                   <span class="result-label">{{ $t('finetune.resultModel') }}:</span>
-                  <span class="result-name">{{ taskDetail.result_model_name || task.name }}</span>
-                  <el-tag v-if="resultModelStatus === 'draft'" size="small" type="warning" round>Draft</el-tag>
-                  <el-tag v-else size="small" type="success" round>Published</el-tag>
+                  <span class="result-name">{{ task.name }}</span>
+                  <el-tag size="small" type="success" round>{{ $t('common.privateModel') }}</el-tag>
                 </div>
                 <div class="action-btns">
                   <el-button size="small" @click.stop="testModel(taskDetail.result_model)">
                     <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" style="margin-right:4px"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
                     {{ $t('finetune.testModel') }}
-                  </el-button>
-                  <el-button v-if="resultModelStatus === 'draft'" type="primary" size="small" @click.stop="publishModel(taskDetail.result_model)">
-                    <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" style="margin-right:4px"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                    {{ $t('finetune.publishModel') }}
                   </el-button>
                 </div>
               </div>
@@ -185,7 +180,6 @@ const tasks = ref([])
 const tasksLoading = ref(false)
 const expandedTask = ref(null)
 const taskDetail = ref(null)
-const resultModelStatus = ref(null)
 let pollTimer = null
 
 const form = reactive({
@@ -240,18 +234,6 @@ async function fetchTaskDetail(id) {
   try {
     const { data } = await taskApi.finetuneDetail(id)
     taskDetail.value = data
-
-    if (data.result_model) {
-      try {
-        const models = await modelApi.list()
-        const allModels = models.data.results || models.data
-        const m = allModels.find(m => m.id === data.result_model)
-        resultModelStatus.value = m?.status || 'draft'
-        taskDetail.value.result_model_name = m?.name
-      } catch {
-        resultModelStatus.value = 'draft'
-      }
-    }
 
     const idx = tasks.value.findIndex(t => t.id === id)
     if (idx >= 0) {
@@ -348,18 +330,6 @@ async function runTestPredict() {
     ElMessage.error(e.response?.data?.detail || t('predict.predictFailed'))
   } finally {
     testPredicting.value = false
-  }
-}
-
-// --- Publish model ---
-async function publishModel(modelId) {
-  try {
-    await modelApi.publish(modelId)
-    resultModelStatus.value = 'published'
-    ElMessage.success(t('finetune.publishSuccess'))
-    loadTasks()
-  } catch (e) {
-    ElMessage.error(e.response?.data?.detail || t('finetune.publishFailed'))
   }
 }
 

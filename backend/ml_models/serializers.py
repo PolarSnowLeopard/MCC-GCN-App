@@ -7,5 +7,14 @@ class MLModelSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = MLModel
-        fields = '__all__'
-        read_only_fields = ['user']
+        exclude = ['status']
+        read_only_fields = ['user', 'is_builtin']
+        extra_kwargs = {'model_file': {'write_only': True}}
+
+    def get_fields(self):
+        fields = super().get_fields()
+        request = self.context.get('request')
+        fields['base_model'].queryset = (
+            MLModel.visible_to(request.user) if request else MLModel.objects.none()
+        )
+        return fields

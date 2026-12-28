@@ -83,7 +83,7 @@ const zhSidebar = [
 export default defineConfig({
   base: '/docs/',
   title: 'MCC-GCN',
-  description: 'User guide for the MCC-GCN cocrystal prediction platform.',
+  description: 'User guide for the MCC-GCN multicomponent crystal prediction platform.',
   cleanUrls: true,
   lastUpdated: true,
   ignoreDeadLinks: true,

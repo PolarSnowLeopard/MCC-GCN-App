@@ -13,9 +13,7 @@ You supply a CSV of molecule pairs with known classifications. The platform:
 1. Loads the selected **base model** weights;
 2. Freezes the earlier graph convolution layers and re-trains only the final dense layers;
 3. Saves the checkpoint that maximises **balanced validation accuracy**;
-4. Registers a new model in your account with **Draft** status.
-
-A draft model is visible only to you. After evaluation, you can [publish](#publishing) it to make it accessible to other users.
+4. Saves the new model under [Models](./models) as **Private**. Only your account can use it.
 
 ## Page layout
 
@@ -58,7 +56,7 @@ Complete the form on the left:
 | Field | Description |
 | --- | --- |
 | **Base Model** | The model to initialise from. The built-in **MCC-GCN 4-Class Pretrain v2** is the standard choice. |
-| **Task Name** | A descriptive identifier (e.g. `api-screening-2026-04`). The resulting model file inherits this name. |
+| **Task Name** | A descriptive name for the task and resulting model (e.g. `api-screening-2026-04`). |
 | **Training Data** | Upload your CSV via drag-and-drop or file picker. |
 
 #### Advanced parameters
@@ -101,17 +99,6 @@ Click **Test Model** to open an inline evaluation dialog:
 1. Enter a known API and Coformer SMILES pair.
 2. Click **Predict**.
 3. Review the four-class probability bars to assess whether the fine-tuned model behaves as expected.
-
-### Publishing
-
-By default, the resulting model has **Draft** status — visible only to you.
-
-To make it available to all users on the platform:
-
-1. Click **Publish Model**.
-2. Confirm. The status tag changes from `Draft` to `Published`.
-
-You can also publish later from the [Models](./models) page.
 
 ## Reading the training log
 

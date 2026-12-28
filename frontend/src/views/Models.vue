@@ -19,7 +19,7 @@
     </div>
 
     <div v-else class="model-grid" v-loading="loading">
-      <div v-for="m in models" :key="m.id" class="model-card content-card" :class="{ 'draft-card': m.status === 'draft' }">
+      <div v-for="m in models" :key="m.id" class="model-card content-card">
         <div class="model-header">
           <div class="model-icon" :class="m.model_type === 'pretrained' ? 'pre' : 'ft'">
             {{ m.model_type === 'pretrained' ? 'P' : 'F' }}
@@ -36,14 +36,10 @@
         <div class="model-footer">
           <span class="model-date">
             <el-tag v-if="m.is_builtin" size="small" type="info" style="margin-right:6px">{{ $t('common.builtin') }}</el-tag>
-            <el-tag v-if="m.status === 'draft'" size="small" type="warning" style="margin-right:6px">Draft</el-tag>
-            <el-tag v-else-if="!m.is_builtin" size="small" type="success" style="margin-right:6px">{{ $t('models.published') }}</el-tag>
+            <el-tag v-else size="small" type="success" style="margin-right:6px">{{ $t('common.privateModel') }}</el-tag>
             {{ formatDate(m.created_at) }}
           </span>
           <div class="model-actions">
-            <el-button v-if="m.status === 'draft'" type="primary" size="small" text @click="handlePublish(m.id)">
-              {{ $t('models.publish') }}
-            </el-button>
             <el-popconfirm v-if="!m.is_builtin" :title="$t('models.confirmDelete')" @confirm="handleDelete(m.id)">
               <template #reference>
                 <el-button type="danger" size="small" text>{{ $t('common.delete') }}</el-button>
@@ -136,16 +132,6 @@ async function handleUpload() {
   }
 }
 
-async function handlePublish(id) {
-  try {
-    await modelApi.publish(id)
-    ElMessage.success(t('models.publishSuccess'))
-    loadModels()
-  } catch (e) {
-    ElMessage.error(e.response?.data?.detail || t('common.failed'))
-  }
-}
-
 async function handleDelete(id) {
   try {
     await modelApi.delete(id)
@@ -170,7 +156,6 @@ onMounted(loadModels)
    break stretch-based row alignment. */
 .model-grid .model-card { margin-top: 0; align-self: stretch; }
 .model-card { display: flex; flex-direction: column; min-height: 180px; transition: border-color .2s; }
-.model-card.draft-card { border: 1px dashed #f59e0b; background: #fffdf5; }
 .model-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .model-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; flex-shrink: 0; }
 .model-icon.pre { background: #eff6ff; color: #3b82f6; }

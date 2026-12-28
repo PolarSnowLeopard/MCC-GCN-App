@@ -12,7 +12,7 @@
         </div>
         <div>
           <div class="brand-name">MCC-GCN</div>
-          <div class="brand-sub">Cocrystal Prediction</div>
+          <div class="brand-sub">{{ $t('common.brandSubtitle') }}</div>
         </div>
       </div>
 
@@ -180,9 +180,11 @@ body {
 }
 
 .brand-sub {
-  color: #64748b;
-  font-size: 11px;
-  margin-top: 1px;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.35;
+  margin-top: 2px;
+  text-wrap: balance;
 }
 
 .sidebar-nav {

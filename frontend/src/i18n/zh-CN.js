@@ -21,6 +21,8 @@ export default {
     failed: '操作失败',
     confirm: '确定',
     builtin: '内置',
+    privateModel: '私有',
+    brandSubtitle: '多组分晶体预测',
     detail: '详情',
   },
   status: {
@@ -166,9 +168,6 @@ export default {
     resultModel: '生成模型',
     testModel: '测试模型',
     testModelTitle: '测试微调模型',
-    publishModel: '发布模型',
-    publishSuccess: '模型已发布',
-    publishFailed: '发布失败',
     taskRunning: '正在训练中...',
     taskQueued: '任务已排队，等待执行...',
   },
@@ -228,8 +227,5 @@ export default {
     deleteFailed: '删除失败',
     loadFailed: '加载失败',
     classes: '{n} 类',
-    published: '已发布',
-    publish: '发布',
-    publishSuccess: '模型已发布',
   },
 }

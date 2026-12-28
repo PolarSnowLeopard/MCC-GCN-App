@@ -1,5 +1,9 @@
+from uuid import uuid4
+
 from celery import shared_task
 from django.utils import timezone
+
+from ml_models.models import MLModel
 
 
 @shared_task
@@ -10,12 +14,17 @@ def run_batch_prediction(
     from .services.predict import predict_batch
 
     task = PredictionTask.objects.get(id=task_id)
+    model = MLModel.visible_to(task.user).filter(pk=task.model_id).first()
+    if model is None:
+        task.status = 'failed'
+        task.save(update_fields=['status'])
+        return
     task.status = 'running'
     task.save(update_fields=['status'])
     try:
         results = predict_batch(
             task.input_data['pairs'],
-            model_path=model_path,
+            model_path=model.model_file.path,
             num_classes=num_classes,
             pad_to=pad_to,
             model_size=model_size,
@@ -35,17 +44,16 @@ def run_finetune(task_id):
     import os
     from django.conf import settings
     from .models import FinetuneTask
-    from ml_models.models import MLModel
     from .services.finetune import run_finetune as do_finetune
 
     task = FinetuneTask.objects.get(id=task_id)
     task.status = 'running'
     task.save(update_fields=['status'])
     try:
-        base_model = task.base_model
+        base_model = MLModel.visible_to(task.user).get(pk=task.base_model_id)
         output_dir = os.path.join(settings.MEDIA_ROOT, 'models')
         os.makedirs(output_dir, exist_ok=True)
-        output_filename = f'ft_{task.id}_{task.name}.pth'
+        output_filename = f'ft_{task.id}_{uuid4().hex}.pth'
         output_path = os.path.join(output_dir, output_filename)
 
         config = {

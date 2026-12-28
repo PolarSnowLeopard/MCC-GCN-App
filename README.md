@@ -48,7 +48,7 @@ A full-stack AI platform for cocrystal research — from single-pair prediction 
 - Submit two SMILES strings and **get cocrystal predictions in seconds**;
 - Upload large molecule-pair libraries for **asynchronous virtual screening**;
 - Bring their own datasets and **fine-tune domain-specific models** in a few clicks;
-- Manage model versions and publish them to teammates, just like a SaaS product.
+- Manage your private model versions.
 
 The model is a GCN pretrained on the Cambridge Structural Database (CSD), producing a **4-class** prediction over each molecule pair:
 
@@ -72,8 +72,8 @@ The model is a GCN pretrained on the Cambridge Structural Database (CSD), produc
 
 ### Model Management
 - **Built-in models** — CSD-pretrained backbone + a fine-tuned production model, ready out of the box;
-- **User models** — upload custom `.pth` weights, keep them private or publish to the team;
-- **Visibility rules** — every user sees their own models + built-in models + all published models.
+- **User models**: upload custom `.pth` weights or fine-tune a model privately;
+- **Visibility rules**: only built-in models and the current account's models are available.
 
 ### Engineering
 - **One-command Docker deploy** — Postgres / Redis / Backend / Celery / Frontend / Nginx orchestrated via `docker compose`;
@@ -163,7 +163,7 @@ MCC-GCN-App/
 ├── backend/                    # Django + Celery backend
 │   ├── config/                 # Django settings / urls / wsgi / celery
 │   ├── users/                  # Custom user model + Token auth
-│   ├── ml_models/              # MLModel CRUD / publish / built-in seeding
+│   ├── ml_models/              # MLModel CRUD / built-in seeding
 │   │   └── management/commands/seed_builtin_model.py
 │   ├── tasks/                  # Predict / batch / fine-tune endpoints
 │   │   ├── celery_tasks.py     # Celery task definitions
@@ -338,10 +338,9 @@ Authorization: Token <your-token>
 
 | Method | Path | Description |
 | --- | --- | --- |
-| `GET` | `/api/models/` | List models (own + built-in + published) |
+| `GET` | `/api/models/` | List built-in and own models |
 | `POST` | `/api/models/` | Upload a new model (`multipart/form-data`) |
 | `DELETE` | `/api/models/{id}/` | Delete (built-in models cannot be deleted) |
-| `POST` | `/api/models/{id}/publish/` | Publish a model |
 
 #### Tasks
 

@@ -1,6 +1,6 @@
 # Model Management
 
-The **Models** page serves as the central model library. Every weight file available for prediction — built-in, fine-tuned, or externally uploaded — is listed here.
+The **Models** page lists the built-in models and your own uploaded or fine-tuned models.
 
 ::: tip Navigation
 Select **Models** in the sidebar.
@@ -23,23 +23,13 @@ Each model is presented as a card displaying:
 | **Name and description** | Free-text metadata set at creation time |
 | **Type** | `Pretrained` or `Fine-tuned` |
 | **Number of classes** | Output dimension of the model (default: 4) |
-| **Status** | `Built-in` (grey) · `Draft` (amber, dashed border) · `Published` (green) |
+| **Visibility** | `Built-in` or `Private` |
 | **Created date** | Timestamp |
-| **Actions** | **Publish** and/or **Delete**, when applicable |
+| **Actions** | **Delete** for your own models |
 
 ## Visibility rules
 
-A model is visible to a user if **any** of the following conditions holds:
-
-- The model belongs to that user.
-- The model is **built-in**.
-- The model has been **published**.
-
-Implications:
-
-- Your *Draft* fine-tuned models are private until you publish them.
-- Other users' drafts are never visible to you.
-- Built-in models are visible to all users.
+All users can use built-in models. Only the account that uploaded or fine-tuned a personal model can view, use or delete it. This also applies to previously published personal models.
 
 ## Common operations
 
@@ -60,22 +50,10 @@ If you have an externally trained `.pt` or `.pth` weight file that is compatible
 
 3. Click **Upload**.
 
-The new model appears with **Draft** status, visible only to you.
+The new model is marked **Private**.
 
 ::: warning State-dict format required
 The platform expects a PyTorch **state dict** — the output of `torch.save(model.state_dict(), path)`. Files saved with `torch.save(model, path)` (which serialise the entire object) will fail at load time. The state dict must be compatible with the project's `GCNNet` architecture (see [`backend/mcc_gcn/models/gcn.py`](https://github.com/PolarSnowLeopard/MCC-GCN-App/blob/main/backend/mcc_gcn/models/gcn.py)).
-:::
-
-### Publishing a model
-
-To make a draft model accessible to all platform users:
-
-1. Locate the model card.
-2. Click **Publish**.
-3. The status changes from `Draft` to `Published`.
-
-::: info
-Publishing is a one-way operation in the current version. To revert a published model to draft status, contact your administrator.
 :::
 
 ### Deleting a model

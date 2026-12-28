@@ -50,7 +50,7 @@
 - 输入两个分子的 SMILES，**秒级获得共晶可能性预测**；
 - 上传大批量分子对，**进行虚拟筛选**，结果异步推送；
 - 上传自有数据集，**一键微调** 出领域专属模型；
-- 像管理 SaaS 一样管理自己的模型版本，并在团队内发布共享。
+- 管理自己的私有模型版本。
 
 模型基于在 CSD 剑桥晶体结构数据库上预训练的 GCN 架构，可对分子对进行 **4 分类**：
 
@@ -74,8 +74,8 @@
 
 ### 模型管理
 - **内置模型**：CSD 预训练模型 + 已微调模型，开箱即用；
-- **用户模型**：支持上传自定义 `.pth` 权重，支持发布 / 私有；
-- **可见性控制**：用户只能看到自己的模型 + 内置模型 + 已发布模型。
+- **用户模型**：支持上传自定义 `.pth` 权重或微调模型；
+- **可见性控制**：用户只能查看和使用平台内置模型及自己的模型。
 
 ### 工程化
 - **Docker Compose 一键部署**：5 个服务（Postgres / Redis / Backend / Celery / Frontend / Nginx）；
@@ -165,7 +165,7 @@ MCC-GCN-App/
 ├── backend/                    # Django + Celery 后端
 │   ├── config/                 # Django 配置（settings / urls / wsgi / celery）
 │   ├── users/                  # 用户与认证（自定义 User，Token 登录）
-│   ├── ml_models/              # 模型管理（MLModel CRUD / publish / 内置模型）
+│   ├── ml_models/              # 模型管理（MLModel CRUD / 内置模型）
 │   │   └── management/commands/seed_builtin_model.py
 │   ├── tasks/                  # 预测 / 批量 / 微调任务
 │   │   ├── celery_tasks.py     # Celery 任务定义
@@ -340,10 +340,9 @@ Authorization: Token <your-token>
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
-| `GET` | `/api/models/` | 列出模型（自有 + 内置 + 已发布） |
+| `GET` | `/api/models/` | 列出内置模型及自己的模型 |
 | `POST` | `/api/models/` | 上传新模型（`multipart/form-data`） |
 | `DELETE` | `/api/models/{id}/` | 删除（内置模型不可删） |
-| `POST` | `/api/models/{id}/publish/` | 发布模型 |
 
 #### 任务
 

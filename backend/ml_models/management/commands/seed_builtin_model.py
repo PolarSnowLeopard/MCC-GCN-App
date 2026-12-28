@@ -108,6 +108,7 @@ class Command(BaseCommand):
 
             obj = MLModel.objects.filter(
                 is_builtin=True,
+                user__isnull=True,
                 model_type=meta['model_type'],
             ).order_by('id').first()
             created = obj is None

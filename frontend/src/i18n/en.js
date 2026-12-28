@@ -21,6 +21,8 @@ export default {
     failed: 'Failed',
     confirm: 'OK',
     builtin: 'Built-in',
+    privateModel: 'Private',
+    brandSubtitle: 'Multicomponent Crystal Prediction',
     detail: 'Detail',
   },
   status: {
@@ -166,9 +168,6 @@ export default {
     resultModel: 'Result Model',
     testModel: 'Test Model',
     testModelTitle: 'Test Fine-tuned Model',
-    publishModel: 'Publish Model',
-    publishSuccess: 'Model published',
-    publishFailed: 'Failed to publish',
     taskRunning: 'Training in progress...',
     taskQueued: 'Task queued, waiting to start...',
   },
@@ -228,8 +227,5 @@ export default {
     deleteFailed: 'Delete failed',
     loadFailed: 'Failed to load',
     classes: '{n} classes',
-    published: 'Published',
-    publish: 'Publish',
-    publishSuccess: 'Model published',
   },
 }

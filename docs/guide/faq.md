@@ -80,7 +80,7 @@ If your administrator has deployed a GPU-enabled build, training will be substan
 
 ### Where does the fine-tuned model appear?
 
-It is registered on the [Models](./models) page with **Draft** status. You can [test](./finetune#testing) it from the task detail view, then [publish](./finetune#publishing) it when satisfied.
+The model appears under [Models](./models) as **Private**. Only your account can [test](./finetune#testing) or use it.
 
 ### Can I delete a failed fine-tune task?
 

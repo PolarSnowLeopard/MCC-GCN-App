@@ -22,8 +22,7 @@ The page is divided into two columns:
 The **Select Model** dropdown lists every model visible to your account:
 
 - Built-in models (e.g. `MCC-GCN 4-Class Pretrain v2`, `MCC-GCN 4-Class Finetune Exp+Minoxidil v1`)
-- Your own fine-tuned models
-- Models published by other users
+- Models you uploaded or fine-tuned
 
 Each entry carries a tag: `Pretrained` (blue) or `Fine-tuned` (green). For routine inference, select the model whose training stage and data type match the intended evaluation.
 
